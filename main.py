@@ -1,12 +1,15 @@
 # SPDX-License-Identifier: MIT
-"""Put the contest line where the grader looks for it."""
+"""Deliver the single contest line to the grader's output slot."""
 
 import os
 
+# One sentence, one deadpan code, funniest word last. The checker in
+# test_main.py pins this exact string and the shape around it.
 LINE_TO_WRITE = "BALANCE_OK: the ATM counted my money twice, once for me and once for its own ledger."
 
 
 def deposit(path):
+    """Write the line plus its terminating newline, creating /output."""
     os.makedirs("/output", exist_ok=True)
     with open(path, "w", encoding="utf-8") as stream:
         stream.write(LINE_TO_WRITE + "\n")
